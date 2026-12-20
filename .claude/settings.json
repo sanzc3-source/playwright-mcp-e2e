@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git * push *)",
+      "Bash(git commit *)",
+      "Bash(git * commit *)",
+      "Read(./.env)",
+      "Read(./playwright/.auth/**)",
+      "mcp__*"
+    ]
+  }
+}
