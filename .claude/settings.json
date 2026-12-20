@@ -8,7 +8,11 @@
       "Bash(git * commit *)",
       "Read(./.env)",
       "Read(./playwright/.auth/**)",
-      "mcp__*"
+      "mcp__claude_ai_*",
+      "mcp__plugin_*",
+      "mcp__claude-artifacts__*",
+      "mcp__computer-use__*"
     ]
-  }
+  },
+  "disableClaudeAiConnectors": true
 }
