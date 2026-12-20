@@ -19,3 +19,7 @@ node_modules/
 
 # Editor
 .vscode/
+
+# Personal local settings
+.claude/settings.local.json
+CLAUDE.local.md
