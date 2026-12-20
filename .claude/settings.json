@@ -11,7 +11,9 @@
       "mcp__claude_ai_*",
       "mcp__plugin_*",
       "mcp__claude-artifacts__*",
-      "mcp__computer-use__*"
+      "mcp__computer-use__*",
+      "mcp__easel__*",
+      "mcp__claude-code-remote__*"
     ]
   },
   "disableClaudeAiConnectors": true
