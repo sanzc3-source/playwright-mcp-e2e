@@ -16,5 +16,6 @@
       "mcp__claude-code-remote__*"
     ]
   },
-  "disableClaudeAiConnectors": true
+  "disableClaudeAiConnectors": true,
+  "enableArtifact": false
 }
