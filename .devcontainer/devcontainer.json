@@ -1,0 +1,19 @@
+{
+  "name": "playwright-mcp-e2e isolated",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "pwuser",
+  "runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW"],
+  "mounts": [
+    "source=pw-e2e-node-modules-${devcontainerId},target=/workspaces/playwright-mcp-e2e/node_modules,type=volume",
+    "source=pw-e2e-auth-${devcontainerId},target=/workspaces/playwright-mcp-e2e/playwright/.auth,type=volume",
+    "source=claude-code-config-${devcontainerId},target=/home/pwuser/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "BASE_URL": "http://host.docker.internal:3000",
+    "CLAUDE_CONFIG_DIR": "/home/pwuser/.claude",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "postCreateCommand": "npm ci",
+  "postStartCommand": "sudo /usr/local/bin/init-firewall.sh"
+}
