@@ -1,0 +1,10 @@
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  job["Jenkins job<br/>pipeline from SCM, branch main,<br/>started manually"] --> clone["Stage: clone the app under test"]
+  clone --> par["Stage: run shards in parallel"]
+  par --> s3["Shard 3 of 3<br/>starts at 0 s"]
+  par --> s2["Shard 2 of 3<br/>starts at 45 s"]
+  par --> s1["Shard 1 of 3<br/>starts at 90 s"]
+  s1 --> post["Post step<br/>publish JUnit results,<br/>archive per-shard HTML reports"]
+  s2 --> post
+  s3 --> post

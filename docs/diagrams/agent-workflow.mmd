@@ -1,0 +1,12 @@
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  subgraph box["Isolated dev container with Claude Code, default-deny firewall"]
+    seed["Seed test<br/>logged-in starting point"] --> planner["Planner<br/>explores the app,<br/>proposes a test plan"]
+    planner --> generator["Generator<br/>writes a spec<br/>from one scenario"]
+    generator --> healer["Healer<br/>runs the spec, repairs<br/>broken locators"]
+  end
+  planner -.->|"person approves the save"| plan["specs/*.md"]
+  generator -.->|"person approves the write"| spec["tests/**/*.spec.ts"]
+  healer -.->|"person approves the edit"| spec
+  spec --> review["Person reviews, commits and pushes"]
+  review --> ci["Jenkins runs the suite on main"]

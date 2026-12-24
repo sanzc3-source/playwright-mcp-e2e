@@ -1,0 +1,26 @@
+%%{init: {'theme': 'neutral'}}%%
+flowchart TB
+  subgraph compose["Docker Compose network: test-net"]
+    subgraph pw["Container: playwright (test runner)"]
+      direction TB
+      setup["setup project<br/>seeds the database, logs in once"]
+      state["Saved session<br/>playwright/.auth/user.json"]
+      ui["UI specs<br/>chromium, firefox, webkit"]
+      apispec["API specs<br/>api project"]
+      fx["Fixtures<br/>authedPage, apiClient"]
+      po["Page Objects<br/>BasePage, SignInPage,<br/>BankAccountPage, TransactionPage"]
+      ac["ApiClient<br/>GET, POST, PATCH, DELETE"]
+    end
+    subgraph sut["Container: sut (app under test)"]
+      fe["Frontend<br/>port 3000"]
+      be["Backend API<br/>port 3001"]
+    end
+  end
+  setup --> state
+  state -.->|"reused by every test"| fx
+  ui --> fx
+  apispec --> fx
+  fx --> po
+  fx --> ac
+  po --> fe
+  ac --> be
