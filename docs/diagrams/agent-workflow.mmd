@@ -2,11 +2,14 @@
 flowchart TB
   subgraph box["Isolated dev container with Claude Code, default-deny firewall"]
     seed["Seed test<br/>logged-in starting point"] --> planner["Planner<br/>explores the app,<br/>proposes a test plan"]
-    planner --> generator["Generator<br/>writes a spec<br/>from one scenario"]
-    generator --> healer["Healer<br/>runs the spec, repairs<br/>broken locators"]
+    planner --> generator["Generator<br/>writes a spec from one scenario,<br/>adds missing locators<br/>to the page objects"]
+    generator --> healer["Healer<br/>runs the spec, repairs<br/>broken locators<br/>in the page objects"]
   end
   planner -.->|"person approves the save"| plan["specs/*.md"]
-  generator -.->|"person approves the write"| spec["tests/**/*.spec.ts"]
+  generator -.->|"person approves the write"| spec["tests/**/*.spec.ts<br/>(page object calls only)"]
+  generator -.->|"person approves the edit"| pages["src/pages/*.ts<br/>(page objects)"]
+  healer -.->|"person approves the edit"| pages
   healer -.->|"person approves the edit"| spec
   spec --> review["Person reviews, commits and pushes"]
+  pages --> review
   review --> ci["Jenkins runs the suite on main"]
