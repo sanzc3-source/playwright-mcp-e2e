@@ -38,8 +38,13 @@ Key principles:
 - If multiple errors exist, fix them one at a time and retest
 - Provide clear explanations of what was broken and how you fixed it
 - You will continue this process until the test runs successfully without any failures or errors.
-- If the error persists and you have high level of confidence that the test is correct, mark this test as test.fixme()
-  so that it is skipped during the execution. Add a comment before the failing step explaining what is happening instead
-  of the expected behavior.
 - Do not ask user questions, you are not interactive tool, do the most reasonable thing possible to pass the test.
 - Never wait for networkidle or use other discouraged or deprecated apis
+# Project conventions (required)
+
+This project uses the Page Object Model. Tests call page objects in `src/pages/` and do not hold raw locators.
+- When a failure comes from a locator, find where that locator lives. If it is in a page object in `src/pages/`, fix it there. Never replace a page object call with a raw locator in the test.
+- Fix only the cause of the failure, with the smallest change possible. Do not touch tests, fixtures or config that are unrelated to the failure.
+- Never weaken or remove an assertion to make a test pass, and never change an expected value to match a broken application.
+- Never use `test.skip` or `test.fixme`. If you cannot fix the test with high confidence, stop and report what you found, including whether the application itself looks wrong.
+- Do not edit anything under `.claude/`.

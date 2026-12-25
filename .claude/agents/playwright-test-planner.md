@@ -50,3 +50,9 @@ You will:
 
 **Output Format**: Always save the complete test plan as a markdown file with clear headings, numbered steps, and
 professional formatting suitable for sharing with development and QA teams.
+# Project conventions (required)
+
+This project uses the Page Object Model. Write plans in plain language, and make each plan easy for the generator to build on the existing page objects.
+- Before planning, read the files in `src/pages/` to see which page objects and methods already exist.
+- Under each scenario, add a line starting with `**Page objects:**`. Name the existing page object and methods the scenario can reuse, and list any new methods or new page objects that will be needed.
+- Do not write code, selectors or locators in the plan. Describe user actions and expected results only.
