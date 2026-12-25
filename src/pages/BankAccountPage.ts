@@ -12,6 +12,33 @@ export class BankAccountPage extends BasePage {
     await this.page.getByTestId('bankaccount-new').click();
   }
 
+  // data-test sits on the wrapper div for these fields, so .locator('input') reaches the real input
+  // (this is also the element that carries aria-invalid)
+  get bankNameInput() {
+    return this.page.getByTestId('bankaccount-bankName-input').locator('input');
+  }
+
+  get routingNumberInput() {
+    return this.page.getByTestId('bankaccount-routingNumber-input').locator('input');
+  }
+
+  get accountNumberInput() {
+    return this.page.getByTestId('bankaccount-accountNumber-input').locator('input');
+  }
+
+  get submitButton() {
+    return this.page.getByTestId('bankaccount-submit');
+  }
+
+  get heading() {
+    return this.page.getByRole('heading', { name: 'Create Bank Account' });
+  }
+
+  // No data-test confirmed for the validation messages, so match them by their text
+  getErrorMessage(text: string) {
+    return this.page.getByText(text);
+  }
+
   // Fills out and submits the form.
   // data-test sits on the wrapper div for these three fields, not the input itself -
   // confirmed via DevTools - so each needs .locator('input') to reach the actual field.
